@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Water Monitoring</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="font-family:Arial; background:#f0fdf4; padding:20px;">
+
+<h1>🌾 Smart Water Usage & Leak Detection</h1>
+
+<form method="POST">
+    <label>Flow Rate (litres/min):</label><br>
+    <input type="number" step="0.1" name="flow" required><br><br>
+
+    <label>Duration (minutes):</label><br>
+    <input type="number" step="0.1" name="duration" required><br><br>
+
+    <label>Hour of Day (0-23):</label><br>
+    <input type="number" name="hour" required><br><br>
+
+    <button type="submit">Check Usage</button>
+</form>
+
+<hr>
+
+{% if prediction %}
+    <h2>Result: {{ prediction }}</h2>
+    <p>{{ message }}</p>
+{% endif %}
+
+<hr>
+
+<h2>📊 Weekly Water Usage</h2>
+<canvas id="usageChart" width="600" height="300"></canvas>
+
+<script>
+const ctx = document.getElementById('usageChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ days | tojson }},
+        datasets: [{
+            label: 'Water Usage (Litres)',
+            data: {{ usage | tojson }},
+            tension: 0.4
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
