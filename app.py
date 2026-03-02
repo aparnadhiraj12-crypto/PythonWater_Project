@@ -22,6 +22,13 @@ def index():
         duration = float(request.form["duration"])
         hour = float(request.form["hour"])
 
+        # compute a simple usage metric (e.g. litres)
+        usage_value = flow * duration
+
+        # append new point for the chart (use hour as label)
+        weekly_usage.append(usage_value)
+        days.append(f"Hour {int(hour)}")
+
         sample = np.array([[flow, duration, hour]])
 
         result = model.predict(sample)

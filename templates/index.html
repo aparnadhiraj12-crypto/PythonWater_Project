@@ -40,12 +40,20 @@ const ctx = document.getElementById('usageChart');
 new Chart(ctx, {
     type: 'line',
     data: {
-        labels: {{ days | tojson }},
+        labels: {{ days | tojson | safe }},
         datasets: [{
             label: 'Water Usage (Litres)',
-            data: {{ usage | tojson }},
+            data: {{ usage | tojson | safe }},
             tension: 0.4
         }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        }
     }
 });
 </script>
